@@ -1,0 +1,6 @@
+{
+  "name": "Đường Đua Xê-ren-gê-ti",
+  "description": "Trò chơi chọn ngẫu nhiên học sinh và ôn tập nhanh Địa lí 7 Bài 9: Vị trí địa lí, đặc điểm tự nhiên châu Phi (SGK Kết nối tri thức với cuộc sống).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

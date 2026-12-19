@@ -1,0 +1,160 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Baloo 2", system-ui, -apple-system, sans-serif;
+  --font-sans: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+
+  --color-sand-50: #fffdf8;
+  --color-sand-100: #fdf5e4;
+  --color-sand-200: #f4e4c1;
+  --color-sand-300: #e5ca93;
+  --color-sand-400: #cfa55c;
+
+  --color-baobab-900: #163729;
+  --color-baobab-800: #1f4d39;
+  --color-baobab-700: #2b664b;
+  --color-baobab-600: #3b7d5e;
+  --color-baobab-100: #e4f0e8;
+
+  --color-sunset-700: #9f330d;
+  --color-sunset-600: #c2410c;
+  --color-sunset-500: #e05d22;
+  --color-sunset-400: #f08344;
+  --color-sunset-100: #fdebe1;
+
+  --color-bark-900: #2a1d13;
+  --color-bark-700: #57402c;
+  --color-bark-500: #7f654c;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-sand-100);
+    color: var(--color-bark-900);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--color-sand-100);
+    background-image:
+      radial-gradient(circle at 12% 8%, rgba(240, 131, 68, 0.12), transparent 36%),
+      radial-gradient(circle at 90% 18%, rgba(59, 125, 94, 0.10), transparent 34%),
+      linear-gradient(180deg, #fdf5e4 0%, #f8ebd0 100%);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Smooth GPU-composited runner animations */
+@keyframes safari-bob {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  25% {
+    transform: translateY(-4px) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(0px) rotate(1.5deg);
+  }
+  75% {
+    transform: translateY(-3px) rotate(-1deg);
+  }
+}
+
+@keyframes safari-jeep-bounce {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-2.5px);
+  }
+}
+
+@keyframes safari-dust {
+  0% {
+    transform: translateX(0) scale(0.6);
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateX(-22px) scale(1.35);
+    opacity: 0;
+  }
+}
+
+@keyframes safari-pop-in {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes safari-celebrate {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-6px) scale(1.04);
+  }
+}
+
+.animate-safari-bob {
+  animation: safari-bob 0.42s ease-in-out infinite;
+}
+
+.animate-safari-jeep {
+  animation: safari-jeep-bounce 0.24s ease-in-out infinite;
+}
+
+.animate-safari-dust {
+  animation: safari-dust 0.55s ease-out infinite;
+}
+
+.animate-safari-pop-in {
+  animation: safari-pop-in 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-safari-celebrate {
+  animation: safari-celebrate 1.4s ease-in-out infinite;
+}
+
+/* Custom warm scrollbar for long student lists */
+.safari-scroll::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.safari-scroll::-webkit-scrollbar-track {
+  background: rgba(229, 202, 147, 0.35);
+  border-radius: 9999px;
+}
+
+.safari-scroll::-webkit-scrollbar-thumb {
+  background: rgba(87, 64, 44, 0.42);
+  border-radius: 9999px;
+}
+
+.safari-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(87, 64, 44, 0.62);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-safari-bob,
+  .animate-safari-jeep,
+  .animate-safari-dust,
+  .animate-safari-celebrate {
+    animation: none !important;
+  }
+  .animate-safari-pop-in {
+    animation-duration: 0.01ms !important;
+  }
+}
